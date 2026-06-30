@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Registrations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Registered Events</h1>
+
+<div class="container">
+
+{% if registrations %}
+
+{% for registration in registrations %}
+
+<div class="card">
+
+<h2>{{ registration.event.title }}</h2>
+
+<p><strong>Name:</strong> {{ registration.name }}</p>
+
+<p><strong>Email:</strong> {{ registration.email }}</p>
+
+<p><strong>Phone:</strong> {{ registration.phone }}</p>
+
+<p><strong>Date:</strong> {{ registration.event.date }}</p>
+
+<p><strong>Location:</strong> {{ registration.event.location }}</p>
+
+<a href="/cancel/{{ registration.id }}">
+<button>Cancel Registration</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<h3>No registrations found.</h3>
+
+{% endif %}
+
+<br>
+
+<a href="/">
+<button>Back Home</button>
+</a>
+
+</div>
+
+</body>
+</html>
